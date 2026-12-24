@@ -19,7 +19,14 @@ async function extractScannedPdfWithOcr(buffer: Buffer, fileName: string) {
   const key = process.env.OCR_API_KEY;
   if (!base || !key) throw new Error("No selectable text was found in this PDF. Configure the OCR provider adapter (OCR_API_BASE_URL and OCR_API_KEY) or upload the pages as images for AI vision extraction.");
   const form = new FormData();
-  form.append("file", new Blob([buffer], { type: "application/pdf" }), fileName);
+  const fileArrayBuffer = new ArrayBuffer(buffer.byteLength);
+  new Uint8Array(fileArrayBuffer).set(buffer);
+
+  form.append(
+  "file",
+  new Blob([fileArrayBuffer], { type: "application/pdf" }),
+  fileName
+);
   const response = await fetch(`${base.replace(/\/$/, "")}/extract`, {
     method: "POST", headers: { Authorization: `Bearer ${key}` }, body: form, signal: AbortSignal.timeout(55_000)
   });
