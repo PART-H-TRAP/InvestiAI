@@ -1,67 +1,67 @@
-# InvestiAI — Insurance Investigation Workspace
+# InvestiAI — Insurance Investigation Operations Platform
 
-A responsive Next.js prototype for insurance investigation teams. This version includes the redesigned operations dashboard plus the All Cases, New Case, Analytics and case-detail workflows.
+InvestiAI is a multi-user Next.js application for insurance investigation firms. It is designed to use Supabase for authentication, tenant-isolated PostgreSQL data and private evidence storage; Vercel for hosting; and optional external providers for AI, email, WhatsApp, OCR and verification.
 
-## Included modules
+**Outbound AI voice calling is intentionally not included.** No voicebot workflow or telephony credential is required for this release.
 
-### Dashboard
-- Top navigation, global search, notification/message entry points and trial banner.
-- KPI cards for active cases, documents received/pending and high-risk cases.
-- Investigation volume matrix across eight investigation types.
-- Case stage tracking, cross-case fraud signal preview and API usage/cost summary.
-- Visit scheduler with today, tomorrow, next-seven-days, date-range and overdue filters.
-- Aging-wise pendency, searchable activity feed and recent cases.
+## Product modules
 
-### All Cases
-- Search across case reference, claim/policy number, insured, vehicle, type and investigator.
-- Filters by investigation type, status, risk and age; sorting and row-count selection.
-- Investigator reassignment, open case, messages entry point, checklist preview and delete action.
-- CSV export of the filtered case list.
+- **Dashboard:** operational KPIs, eight investigation categories, five case stages, exact-identifier cross-case leads, verification/AI usage and cost history, visit schedule filters, aging buckets, activity stream and recent cases.
+- **All Cases:** searchable/filterable list, CSV export, case assignment, status and priority workflow, and a case workspace with Overview, Checklist, Visit Timeline, Evidence, Messages, AI Data Cards, Risk Assessment, Audit Trail and Recommendations.
+- **New Case:** case reference, insurer, claim/policy, claimant/insured contact, consent/authority records, incident and vehicle data, instructions, priority, investigator and due date. Checklist items are seeded by the database trigger from active templates.
+- **Visits:** scheduled field visits with investigator, location, purpose, status and visit notes.
+- **Evidence/Documents:** private case storage, authenticated upload/download, claimant upload links with expiry and revocation, document review status and selectable-text extraction for PDF/DOCX/TXT; image transcription via configured vision model; scanned-PDF OCR via an optional OCR adapter.
+- **Communications:** internal case messages, outbound email through Resend, WhatsApp Cloud API messages through Meta, delivery-status webhooks and communication audit records. Outbound communication requires case contact consent and, for WhatsApp, an exact match to the insured phone recorded on the case.
+- **AI workspace:** configurable task prompts for document extraction, investigation advising, report drafting, consistency review and linked-claim explanation. AI responses are draft assistance and require human review.
+- **Verification:** internal linked-case matching plus an external-provider adapter for RC, DL, FASTag and e-Challan. Provider responses are stored as `review_required`, never automatically treated as verified facts.
+- **Reports/Recommendations:** draft reports and recommendations with review states and case event history.
+- **Team/Admin:** email invitations, firm roles, insurer master, checklist templates, workspace settings and AI prompt templates.
+- **Analytics:** case volume, turnaround, closure/risk/overdue metrics, investigator performance, insurer and stage breakdowns.
 
-### New Case
-- Investigation type, insured/claimant, policy/claim number, phone, investigator, insurer, loss/due dates and incident location.
-- Vehicle and incident details plus field-investigator instructions.
-- Workload-based auto-assignment recommendation and SLA-based due-date suggestion.
-- Checklist preview based on the selected investigation type.
-- Consent confirmation. Optional identity fields are deliberately not saved by this prototype.
+## Important deployment model
 
-### Case workspace
-- Overview, Checklist, Visit Timeline, AI Data Cards, Audit Trail and Risk Assessment tabs.
-- Status and investigator updates, firm-admin instructions and final recommendation.
-- Linked-claim screening preview, case message thread, checklist and upload-link previews.
-- Demo call, email draft and report-preview entry points.
+The application does **not** seed fake case records or silently switch to local browser storage. Shared functionality requires a configured Supabase project. If Supabase is missing or not configured, the application displays setup/authentication guidance rather than pretending that a record was saved.
 
-### Analytics
-- Total cases, average turnaround for closed cases, closure rate, high-risk rate and overdue cases.
-- Case-volume chart with Last 30 days, Last 6 months, Year to date and Last 12 months views.
-- Investigator performance, status breakdown and cases by insurer.
-- CSV export of the analytics summary.
+The current workspace context selects the user's earliest active workspace. Use one workspace membership per login for this release; a workspace switcher is not included yet.
 
-## Run locally
+## Quick start
 
 1. Install Node.js 20 or later.
-2. In this project directory run `npm install`.
-3. Optionally copy `.env.example` to `.env.local`. The prototype UI does not require Supabase credentials.
-4. Run `npm run dev` and open `http://localhost:3000`.
+2. Run `npm install` in this directory.
+3. Copy `.env.example` to `.env.local` and fill the required Supabase values (see `docs/setup-supabase-and-vercel.md`).
+4. Run `npm run typecheck` and `npm run build`.
+5. Run `npm run dev` and open `http://localhost:3000`.
 
-## Deploy with Vercel
+## Deploy to Vercel
 
-1. Push the project files to the root of the `InvestiAI` GitHub repository.
-2. Import that repository in Vercel.
-3. Set Root Directory to `./`, Framework Preset to Next.js and leave the build/install settings at their defaults.
-4. Deploy. A new GitHub commit on the connected branch should trigger another deployment.
+1. Upload the **entire contents of this project folder** to the root of the existing GitHub repository named `InvestiAI` (not just the `app` folder).
+2. Commit to the connected deployment branch.
+3. In Vercel, keep Root Directory as `./`, Framework Preset as Next.js, and default build/install commands.
+4. Add server and public environment variables in Vercel Project Settings → Environment Variables; never put secrets into GitHub.
+5. Redeploy after changing environment variables. Code commits on the connected branch should trigger deployments automatically.
 
-## Prototype data and integration status
+Detailed setup instructions are in `docs/setup-supabase-and-vercel.md`.
 
-- Case and visit changes are stored in browser `localStorage` on the current device/browser. They do not sync between team members or devices.
-- The preloaded case, visit, activity and API usage records are sample/demo records.
-- Fraud matching only compares identifiers currently present in the local sample cases. Matches are leads for human review, not a fraud finding.
-- Voice dictation, AI formatting, AI extraction, weather, verification providers, WhatsApp and external document upload are not connected. Related actions are labelled or described as previews/demos.
-- Email and report actions prepare local drafts/previews; they do not send messages or make external AI calls.
-- The checklist is a configurable starting point, not insurer-approved legal or policy guidance.
+## Environment and integrations
 
-## Before using real claimant data
+- Supabase setup: `docs/setup-supabase-and-vercel.md`
+- AI prompt and OCR contracts: `docs/ai-integration.md`
+- External RC/DL/FASTag/e-Challan API contract: `docs/verification-provider-contract.md`
+- Email, WhatsApp and integration setup: `docs/communications-integrations.md`
+- Launch/security checklist: `docs/go-live-checklist.md`
 
-This is a front-end prototype, not a production claims-management system. Before entering real personal, claim or document data, implement and test Supabase Auth, workspace membership and role enforcement, server-side authorization, private object storage, encryption/key management, consent records, audit logging, retention/deletion controls, rate limits, backups and monitoring. Review all Supabase row-level security and storage policies. Do not store full Aadhaar, PAN or driving-licence numbers in this demo.
+## Known boundaries — do not treat these as completed integrations
 
-For production calls, email and WhatsApp, configure approved providers, customer consent, opt-out handling, caller ID/sender identity, delivery logging and applicable Indian privacy/telecom requirements. Every AI-generated observation or report must be reviewed against source evidence by an authorised human before use.
+- **Outbound AI voicebot:** explicitly out of scope, disabled.
+- **Official verification APIs:** no insurer/vendor contract or API credentials have been supplied. No government-record check occurs until a contracted provider implements the documented adapter.
+- **Scanned-PDF OCR:** requires an OCR service implementing the documented `/extract` contract. Searchable PDF, DOCX and text parsing do not require this provider.
+- **WhatsApp inbound unmatched messages:** inbound messages are attached only when the sender phone matches exactly one case. Messages with no match or multiple matches are currently ignored; there is not yet an unmatched-message triage inbox.
+- **WhatsApp template coverage:** the composer currently supports text-only body parameters for approved templates. Media headers and interactive template buttons are not implemented in the UI.
+- **Automated scheduled reminders:** the app tracks due dates/visits/aging, but does not yet run a background reminder scheduler.
+- **Malware scanning:** file-type signature checks and private storage are present, but an antivirus scanning provider/quarantine workflow is not yet integrated.
+- **Retention automation:** workspace retention days are configurable as a setting, but automatic deletion jobs and legal holds are not implemented. Do not assume data is automatically purged.
+- **Production build verification:** source syntax and archive integrity were checked in the build environment. A dependency-backed `next build`, live Supabase SQL execution, provider credentials, webhook round trips and role penetration tests still need to be run in your accounts before production use.
+
+## Handling sensitive investigation data
+
+Before real claimant information is entered, the firm must approve lawful purpose/authority, contact consent text, retention and deletion policy, access roles, backup and incident response procedures. Keep identity numbers to the minimum necessary, mask them where possible, never place them in prompts unless required, and do not send them to an AI or external verification provider without a documented legal basis and contractual approval. Review every AI observation, OCR extraction and external provider response against source evidence before relying on it.
