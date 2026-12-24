@@ -65,3 +65,7 @@ Detailed setup instructions are in `docs/setup-supabase-and-vercel.md`.
 ## Handling sensitive investigation data
 
 Before real claimant information is entered, the firm must approve lawful purpose/authority, contact consent text, retention and deletion policy, access roles, backup and incident response procedures. Keep identity numbers to the minimum necessary, mask them where possible, never place them in prompts unless required, and do not send them to an AI or external verification provider without a documented legal basis and contractual approval. Review every AI observation, OCR extraction and external provider response against source evidence before relying on it.
+
+## Browser navigation and reference workflows
+
+InvestiAI stores page, case, report, AI Report Studio step, and case-detail tab state in browser history. Browser Back/Forward and Windows `Alt + Left` / `Alt + Right` traverse the in-app workflow. See [`docs/browser-navigation-and-reference-workflows.md`](docs/browser-navigation-and-reference-workflows.md) for the reference click map and manual QA checklist.
