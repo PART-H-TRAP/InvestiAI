@@ -1,7 +1,13 @@
-import pdf from "pdf-parse";
 import mammoth from "mammoth";
 import { getWorkspaceContext, apiError } from "@/lib/server/auth";
 import { createSupabaseAdminClient } from "@/lib/server/admin";
+
+// pdf-parse v1 is a CommonJS package without bundled TypeScript declarations.
+// Load it with Node's CommonJS loader and define the small interface used here.
+// This avoids TypeScript needing a declaration file for the third-party package.
+const pdf = require("pdf-parse") as (
+  data: Buffer
+) => Promise<{ text?: string }>;
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
