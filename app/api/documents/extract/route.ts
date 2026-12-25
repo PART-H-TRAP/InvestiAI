@@ -2,9 +2,8 @@ import mammoth from "mammoth";
 import { getWorkspaceContext, apiError } from "@/lib/server/auth";
 import { createSupabaseAdminClient } from "@/lib/server/admin";
 
-// pdf-parse v1 is a CommonJS package without bundled TypeScript declarations.
-// Load it with Node's CommonJS loader and define the small interface used here.
-// This avoids TypeScript needing a declaration file for the third-party package.
+// pdf-parse v1 is CommonJS and does not ship TypeScript declarations.
+// Load it through Node's CommonJS loader and type only the API used here.
 const pdf = require("pdf-parse") as (
   data: Buffer
 ) => Promise<{ text?: string }>;
@@ -19,14 +18,15 @@ async function extractScannedPdfWithOcr(buffer: Buffer, fileName: string) {
   const key = process.env.OCR_API_KEY;
   if (!base || !key) throw new Error("No selectable text was found in this PDF. Configure the OCR provider adapter (OCR_API_BASE_URL and OCR_API_KEY) or upload the pages as images for AI vision extraction.");
   const form = new FormData();
+  // Copy Buffer bytes into a standalone ArrayBuffer. This avoids the
+  // SharedArrayBuffer/ArrayBufferLike incompatibility in newer Node typings.
   const fileArrayBuffer = new ArrayBuffer(buffer.byteLength);
   new Uint8Array(fileArrayBuffer).set(buffer);
-
   form.append(
-  "file",
-  new Blob([fileArrayBuffer], { type: "application/pdf" }),
-  fileName
-);
+    "file",
+    new Blob([fileArrayBuffer], { type: "application/pdf" }),
+    fileName
+  );
   const response = await fetch(`${base.replace(/\/$/, "")}/extract`, {
     method: "POST", headers: { Authorization: `Bearer ${key}` }, body: form, signal: AbortSignal.timeout(55_000)
   });

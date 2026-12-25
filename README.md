@@ -2,7 +2,7 @@
 
 InvestiAI is a multi-user Next.js application for insurance investigation firms. It is designed to use Supabase for authentication, tenant-isolated PostgreSQL data and private evidence storage; Vercel for hosting; and optional external providers for AI, email, WhatsApp, OCR and verification.
 
-**Outbound AI voice calling is intentionally not included.** No voicebot workflow or telephony credential is required for this release....
+**Outbound AI voice calling is intentionally not included.** No voicebot workflow or telephony credential is required for this release.
 
 ## Product modules
 
