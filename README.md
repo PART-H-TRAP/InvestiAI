@@ -12,10 +12,10 @@ InvestiAI is a multi-user Next.js application for insurance investigation firms.
 - **Visits:** scheduled field visits with investigator, location, purpose, status and visit notes.
 - **Evidence/Documents:** private case storage, authenticated upload/download, claimant upload links with expiry and revocation, document review status and selectable-text extraction for PDF/DOCX/TXT; image transcription via configured vision model; scanned-PDF OCR via an optional OCR adapter.
 - **Communications:** internal case messages, outbound email through Resend, WhatsApp Cloud API messages through Meta, delivery-status webhooks and communication audit records. Outbound communication requires case contact consent and, for WhatsApp, an exact match to the insured phone recorded on the case.
-- **AI workspace:** configurable task prompts for document extraction, investigation advising, report drafting, consistency review and linked-claim explanation. AI responses are draft assistance and require human review.
+- **AI workspace:** configurable task prompts for document extraction, investigation advising, report drafting, consistency review and linked-claim explanation. AI Report Studio supports extra evidence uploads, admin-reviewed filename auto-matching, case verification snapshots, section-by-section AI drafting, field notes and versioned reports. AI responses are draft assistance and require human review.
 - **Verification:** internal linked-case matching plus an external-provider adapter for RC, DL, FASTag and e-Challan. Provider responses are stored as `review_required`, never automatically treated as verified facts.
-- **Reports/Recommendations:** draft reports and recommendations with review states and case event history.
-- **Team/Admin:** email invitations, firm roles, insurer master, checklist templates, workspace settings and AI prompt templates.
+- **Reports/Recommendations:** draft reports and recommendations with review states and case event history. Ten distinct letterhead header layouts, private firm-logo upload and selectable report footer styles are available; the saved firm design is applied to print / Save PDF output.
+- **Team/Admin:** email invitations, firm roles, field investigator profiles (city, WhatsApp and editable username), insurer master, checklist templates, workspace settings and AI prompt templates.
 - **Analytics:** case volume, turnaround, closure/risk/overdue metrics, investigator performance, insurer and stage breakdowns.
 
 ## Important deployment model
@@ -77,4 +77,4 @@ The login screen can show a one-click test-account button without bypassing Supa
 
 ## Privacy & Data Requests
 
-The app includes a workspace-admin request register. The baseline `supabase/schema.sql` now creates the required table and RLS policies. Existing Supabase installations should apply `supabase/migrations/20261227_add_privacy_data_requests.sql` once in SQL Editor. The register tracks requests and status; it does not automatically disclose, correct or delete personal data.
+The app includes a workspace-admin request register. The baseline `supabase/schema.sql` now creates the required table and RLS policies. Existing Supabase installations should apply `supabase/migrations/20261227_add_privacy_data_requests.sql` and `supabase/migrations/20261228_investigator_profiles_and_report_studio.sql` once each in SQL Editor. The register tracks requests and status; it does not automatically disclose, correct or delete personal data.

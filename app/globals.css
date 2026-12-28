@@ -99,3 +99,68 @@ table{min-width:880px}th{background:#f8fafc;color:#8291a3;font-size:9px;padding:
 .navGroup button{height:39px;font-size:11px;border-radius:9px}.navGroup button.active{background:#eaf2fc;color:#235b98}
 @media(max-width:1050px){.weatherLayout{grid-template-columns:1fr}.weatherSearchCard,.weatherResultCard{min-height:unset}.reportStudio .reportPresetGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.pageWrap{padding:18px 14px 36px}.pageHead{align-items:flex-start;flex-direction:column}.pageHead h1{font-size:22px}.card{padding:15px;border-radius:13px}.reportStudio .reportStepper{gap:3px}.reportStudio .reportStepper button{padding:7px 9px}.reportStudio .reportStepper button span{font-size:9px}.reportStudio .reportSectionTitle{grid-template-columns:minmax(0,1fr) 100px;gap:8px}.reportStudio .reportSectionTitle .btn{width:100px}.reportStudio .reportPresetGrid{grid-template-columns:1fr}.reportStudio .reportDocumentHead{display:none}.reportStudio .reportDocumentRow{grid-template-columns:1fr 1fr;gap:8px}.reportStudio .reportDocumentRow>div:first-child{grid-column:1/3}.weatherLocationFields{grid-template-columns:1fr}.weatherCitySearch{flex-wrap:wrap}.weatherCitySearch input{width:100%}.weatherGrid{grid-template-columns:1fr 1fr}.weatherCoordinateToggle{align-items:flex-start;flex-direction:column}}
+
+/* Distinct letterhead layouts — the selected design is also used by printable reports. */
+.letterheadPreview.clean-centered,.letterheadLive.clean-centered{border:0!important;border-bottom:2px solid var(--letterhead-accent)!important;border-radius:0;justify-content:center;text-align:center;background:#fff}
+.letterheadPreview.left-accent-bar,.letterheadLive.left-accent-bar{border:1px solid #dce4ed!important;border-left:7px solid var(--letterhead-accent)!important;border-radius:3px;text-align:left;align-items:flex-start;padding-left:12px}
+.letterheadPreview.minimal-rule,.letterheadLive.minimal-rule{border:0!important;border-top:1px solid var(--letterhead-accent)!important;border-bottom:1px solid var(--letterhead-accent)!important;border-radius:0;background:transparent}
+.letterheadPreview.solid-banner,.letterheadLive.solid-banner{background:var(--letterhead-accent)!important;border-color:var(--letterhead-accent)!important;color:#fff!important;border-radius:3px}
+.letterheadPreview.solid-banner b,.letterheadLive.solid-banner b,.letterheadLive.solid-banner small,.letterheadLive.solid-banner span{color:#fff!important}
+.letterheadPreview.serif-formal,.letterheadLive.serif-formal{font-family:Georgia,'Times New Roman',serif;border:3px double var(--letterhead-accent)!important;border-radius:0;background:#fffdf8}
+.letterheadPreview.two-column-split,.letterheadLive.two-column-split{display:grid;grid-template-columns:1fr 1fr;align-content:center;text-align:left;gap:5px 12px;border:0!important;border-top:4px solid var(--letterhead-accent)!important;border-bottom:1px solid #cbd5e1!important;border-radius:0;padding:10px}
+.letterheadPreview.two-column-split small,.letterheadLive.two-column-split small{grid-column:1/-1}
+.letterheadPreview.badge-seal,.letterheadLive.badge-seal{border:2px solid var(--letterhead-accent)!important;border-radius:22px;background:#fff;text-align:center;outline:1px solid var(--letterhead-accent);outline-offset:3px}
+.letterheadPreview.modern-compact,.letterheadLive.modern-compact{flex-direction:row;justify-content:flex-start;align-items:center;text-align:left;border:0!important;border-left:4px solid var(--letterhead-accent)!important;border-radius:0;padding:10px 14px;gap:12px}
+.letterheadPreview.modern-compact small,.letterheadLive.modern-compact small{border-left:1px solid #cbd5e1;padding-left:10px}
+.letterheadPreview.corporate-blue,.letterheadLive.corporate-blue{background:#eff5fc!important;border:1px solid var(--letterhead-accent)!important;border-top:5px solid var(--letterhead-accent)!important;border-radius:2px}
+.letterheadPreview.boxed-classic,.letterheadLive.boxed-classic{border:2px solid var(--letterhead-accent)!important;border-radius:5px;background:#fff}
+.letterheadPreview{--letterhead-accent:var(--blue)}
+.letterheadLive{--letterhead-accent:var(--blue);min-height:105px}
+.investigatorMeta{display:grid;gap:7px;margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#f8fafc}
+.investigatorMeta span{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.fieldAction{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px}
+.fieldAction small{font-size:11px;color:var(--muted);line-height:1.5}
+.reportExtraDocs,.verificationSnapshot{margin-top:14px}
+.reportExtraDocs{padding:15px;border:1px solid var(--line);border-radius:12px;background:#fbfcfe;display:grid;gap:10px}
+.reportExtraDocs .rowBetween>div{display:grid;gap:4px}
+.reportExtraDocs .rowBetween small,.extraDocRow small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.extraDocRow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.extraDocRow>span{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.verificationSummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.verificationSummary span{padding:10px;border:1px solid var(--line);border-radius:8px;background:#f8fafc;color:var(--muted);font-size:11px}
+.verificationSummary b{display:block;color:var(--ink);margin-top:4px;font-size:12px;overflow-wrap:anywhere}
+.reportBrandControls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.printLetterhead{--letterhead-accent:#315f9e;border:2px solid var(--letterhead-accent);padding:22px 24px;margin-bottom:24px;text-align:center;background:#fff;color:#182b45;display:flex;flex-direction:column;gap:6px;break-inside:avoid}
+.printLetterheadName{font-weight:800;font-size:21px;letter-spacing:.04em;color:var(--letterhead-accent);text-transform:uppercase}
+.printLetterheadTagline{font-size:12px;color:#53657a}
+.printLetterheadMeta{font-size:9px;color:#69788a;line-height:1.5;margin-top:5px}
+.printReport.left-accent-bar .printLetterhead{border:1px solid #dce4ed;border-left:9px solid var(--letterhead-accent);text-align:left;align-items:flex-start}
+.printReport.clean-centered .printLetterhead{border:0;border-bottom:3px solid var(--letterhead-accent);padding-bottom:15px}
+.printReport.minimal-rule .printLetterhead{border:0;border-top:1px solid var(--letterhead-accent);border-bottom:1px solid var(--letterhead-accent);padding:15px 0}
+.printReport.solid-banner .printLetterhead{background:var(--letterhead-accent);border-color:var(--letterhead-accent);color:#fff}
+.printReport.solid-banner .printLetterheadName,.printReport.solid-banner .printLetterheadTagline,.printReport.solid-banner .printLetterheadMeta{color:#fff}
+.printReport.serif-formal .printLetterhead{font-family:Georgia,'Times New Roman',serif;border:4px double var(--letterhead-accent);background:#fffdf8}
+.printReport.two-column-split .printLetterhead{display:grid;grid-template-columns:1fr 1fr;text-align:left;border:0;border-top:5px solid var(--letterhead-accent);border-bottom:1px solid #cbd5e1}
+.printReport.two-column-split .printLetterheadMeta{grid-column:1/-1}
+.printReport.badge-seal .printLetterhead{border:3px double var(--letterhead-accent);border-radius:24px;max-width:100%;box-sizing:border-box}
+.printReport.modern-compact .printLetterhead{flex-direction:row;align-items:center;text-align:left;border:0;border-left:7px solid var(--letterhead-accent);padding:12px 18px}
+.printReport.modern-compact .printLetterheadMeta{margin-left:auto;max-width:48%;text-align:right}
+.printReport.corporate-blue .printLetterhead{background:#eff5fc;border:1px solid var(--letterhead-accent);border-top:7px solid var(--letterhead-accent)}
+.printReportFooter{margin-top:24px;padding:12px 16px;border-top:1px solid #cbd5e1;color:#596a7e;font-size:10px;line-height:1.5}
+.printReportFooter.confidentiality-band{background:#eef3f9;border:1px solid #d7e1ec;border-left:5px solid var(--letterhead-accent);font-weight:600}
+.printReportFooter.minimal-contact-line{border:0;text-align:center;font-size:9px}
+.printReportFooter.page-number-and-firm-name{border-top:2px solid var(--letterhead-accent);text-align:right}
+.printReportFooter.no-footer{display:none}
+@media(max-width:760px){.verificationSummary,.reportBrandControls{grid-template-columns:1fr}.extraDocRow{align-items:flex-start;flex-direction:column}.letterheadStyles{grid-template-columns:1fr}}
+@media print{.printReport{box-shadow:none!important;border:0!important;padding:0!important}.printLetterhead{print-color-adjust:exact;-webkit-print-color-adjust:exact}.printReportFooter{print-color-adjust:exact;-webkit-print-color-adjust:exact}.pageHead{display:none!important}.printReport button{display:none!important}}
+.brandLogoUpload{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fbfcfe;margin:12px 0}
+.brandLogoUpload>div{display:grid;gap:4px;flex:1;min-width:180px}.brandLogoUpload small{font-size:10px;color:var(--muted)}
+.brandLogoUpload>img{max-width:92px;max-height:58px;object-fit:contain;border:1px solid var(--line);border-radius:7px;background:#fff;padding:5px}
+.letterheadLive>img{max-width:72px;max-height:48px;object-fit:contain;align-self:center}
+.printLetterheadLogo{max-width:110px;max-height:58px;object-fit:contain;align-self:center;margin:0 auto 4px}
+.printReport.left-accent-bar .printLetterheadLogo,.printReport.modern-compact .printLetterheadLogo{align-self:flex-start;margin:0}
+.privacySearchRow{display:flex;align-items:center;gap:12px;margin:12px 0}.privacySearchRow .searchBox{flex:1;min-width:180px}
+.privacyMatchRow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.privacyMatchRow>div{display:grid;gap:4px;min-width:0}.privacyMatchRow small{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.complianceLinks{display:grid;gap:10px}.complianceLinks a{display:flex;align-items:center;gap:8px;color:var(--blue);font-weight:600;text-decoration:none;padding:10px;border:1px solid var(--line);border-radius:8px}.complianceLinks a:hover{text-decoration:underline;background:#f7faff}
+@media(max-width:700px){.privacySearchRow,.privacyMatchRow{align-items:stretch;flex-direction:column}}

@@ -42,3 +42,17 @@ For an existing Supabase project, run `supabase/migrations/20261227_add_privacy_
 - Verified the test-login endpoint and its feature-flag checks.
 - Verified the SQL migration and RLS policies are included.
 - A full dependency-backed `npm run typecheck` / `npm run build` could not be completed because package installation could not reach the npm registry in this environment. Run both commands in Vercel or locally after dependencies install; do not treat parser validation as a substitute for the production build.
+
+## December 28 implementation pass
+
+The current project now also includes:
+
+- Field investigator onboarding fields for full name, assigned city, WhatsApp number, email and editable login username. The secure invitation workflow remains password-based: invitees create their own password rather than receiving a shared temporary password.
+- Investigator profile details saved to the workspace member record and displayed with workload and assigned-case shortcuts.
+- AI Report Studio support for extra/other evidence files, high-confidence filename-based auto-matching to checklist items (admin/manager only), and a verification snapshot linking back to the case verification workflow.
+- Report generation controls for the selected letterhead and footer style. Ten distinct header designs are available, and the saved design is applied to the report editor's print / Save PDF view.
+- Private firm-logo upload to a dedicated `firm-branding-assets` bucket, with workspace-scoped read access and firm-admin-only upload, replacement and deletion policies.
+
+Existing Supabase installations must apply `supabase/migrations/20261228_investigator_profiles_and_report_studio.sql` before deploying this pass. The migration adds investigator profile fields to `members` and `workspace_invites` and updates the invitation acceptance function. New installations should run the updated `supabase/schema.sql` instead.
+
+External RC/DL/FASTag/e-Challan checks still require a contracted provider and credentials. The verification card in AI Report Studio surfaces existing requests; it does not simulate or fabricate a provider result.
