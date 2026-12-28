@@ -17,3 +17,85 @@
 .letterheadStyles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.letterheadStyles>button{display:flex;flex-direction:column;gap:8px;text-align:left;padding:9px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#61748a}.letterheadStyles>button.selected{border:2px solid var(--blue);background:#f3f7fc}.letterheadStyles strong{font-size:9px}.letterheadPreview{height:65px;border:1px solid;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;width:100%;background:#fff}.letterheadPreview b{font-size:9px}.letterheadPreview small{font-size:7px;color:#8492a3}.letterheadLive{margin-top:18px;border:2px solid;border-radius:7px;padding:16px;text-align:center;display:flex;flex-direction:column;gap:7px}.letterheadLive b{font-size:17px}.letterheadLive small,.letterheadLive span{font-size:9px;color:#748296}
 
 .weatherCaseHint{margin:10px 0;padding:11px;border-radius:8px;background:#edf3fb;color:#355c8d;font-size:9px;line-height:1.6}.weatherCaseHint small{display:block;color:#72859c;margin-top:4px}
+
+/* InvestiAI visual system refresh — December 2026 */
+:root{--ink:#17283d;--muted:#718197;--line:#e7edf4;--bg:#f6f8fb;--card:#fff;--blue:#245b9b;--blue2:#edf4fd;--shadow:0 8px 28px rgba(23,47,78,.055)}
+html,body{background:var(--bg);color:var(--ink)}
+.pageWrap{max-width:1660px;padding:28px 32px 56px}
+.pageHead{margin-bottom:22px;align-items:center}
+.pageHead h1{font-size:26px;letter-spacing:-.9px;color:#172b43}
+.pageHead p:not(.eyebrow){font-size:12px;max-width:760px;color:#718197}
+.card{border:1px solid #e8edf3;border-radius:16px;box-shadow:0 5px 20px rgba(30,54,83,.035);padding:21px;background:#fff}
+.card+.card{margin-top:14px}
+.dashboardGrid{gap:16px;margin-bottom:16px}
+.panelTitle{margin-bottom:17px;align-items:center}
+.panelTitle h2{font-size:14px;color:#263f5d}
+.panelTitle p{font-size:10px;color:#8291a4}
+.btn{min-height:37px;border-radius:9px;padding:0 13px;font-size:11px;transition:background .15s,border-color .15s,transform .15s}
+.btn.primary{background:#285f9f;border-color:#285f9f;box-shadow:0 3px 8px rgba(40,95,159,.13)}
+.btn.primary:hover{background:#1f4f88;transform:translateY(-1px)}
+.btn.secondary{color:#3e5875;border-color:#dce5ef;background:#fff}
+.btn.ghost{color:#64768c}
+.field{gap:7px;margin-bottom:14px}
+.field>span{font-size:10px;font-weight:700;color:#536981;letter-spacing:.1px}
+.field input,.field select,.field textarea,.stackForm input,.stackForm select,.stackForm textarea,.filterBar>select,.downloadFilters>select{border:1px solid #dfe7f0;border-radius:9px;background:#fff;color:#243a54;min-height:39px;padding:9px 11px;font-size:11px;outline:none;transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field select:focus,.field textarea:focus,.stackForm input:focus,.stackForm select:focus,.stackForm textarea:focus,.searchBox:focus-within{border-color:#80a9d7;box-shadow:0 0 0 3px rgba(64,126,190,.11)}
+.field textarea{line-height:1.55;resize:vertical}
+.searchBox,.globalSearch{border-radius:10px;background:#fff;border-color:#e0e8f1;min-height:39px}
+.tableWrap{border:1px solid #edf1f5;border-radius:11px}
+table{min-width:880px}th{background:#f8fafc;color:#8291a3;font-size:9px;padding:13px 12px}td{font-size:10px;padding:13px 12px;color:#52677f}tr:last-child td{border-bottom:0}tbody tr:hover{background:#fbfdff}
+.metricCard{border-radius:14px;min-height:125px;padding:18px;border-color:#e8edf3;box-shadow:0 4px 16px rgba(26,49,77,.035)}
+.metricCard b{color:#244f82}
+.emptyState{min-height:155px;color:#a1adba}.emptyState svg{color:#91a4b9}.emptyState b{font-size:12px;color:#50657e}.emptyState span{font-size:10px;color:#8795a5}
+.pill{font-size:9px;min-height:23px;padding:4px 9px}
+/* Report Studio: replace browser-default grey controls with a clean step navigator. */
+.reportStudio .reportStepper{display:flex;align-items:center;gap:7px;margin:0 0 17px;padding:7px;background:#fff;border:1px solid #e7edf4;border-radius:13px;box-shadow:0 3px 12px rgba(30,54,83,.025);overflow-x:auto}
+.reportStudio .reportStepper button{border:0;background:transparent;color:#718197;border-radius:9px;min-height:43px;padding:8px 14px;display:flex;align-items:center;gap:9px;white-space:nowrap;font-size:11px;font-weight:650;transition:all .15s}
+.reportStudio .reportStepper button:hover{background:#f4f7fb;color:#315d91}
+.reportStudio .reportStepper button b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#eef2f7;color:#708198;font-size:10px}
+.reportStudio .reportStepper button.active{background:#eaf2fc;color:#235b98}
+.reportStudio .reportStepper button.active b{background:#285f9f;color:#fff}
+.reportStudio .reportStepper button:focus-visible,.reportStudio button:focus-visible{outline:3px solid rgba(52,113,178,.2);outline-offset:2px}
+.reportStudio .reportSections{display:flex;flex-direction:column;gap:0;margin:8px 0 18px;border:1px solid #e9eef4;border-radius:12px;overflow:hidden}
+.reportStudio .reportSection{padding:12px 15px;border-bottom:1px solid #edf1f5;background:#fff}
+.reportStudio .reportSection:last-child{border-bottom:0}
+.reportStudio .reportSection:nth-child(even){background:#fcfdff}
+.reportStudio .reportSectionTitle{display:grid;grid-template-columns:minmax(0,1fr) 116px;align-items:center;gap:16px;min-height:39px}
+.reportStudio .reportSectionTitle>label{display:flex;align-items:center;gap:10px;color:#334b67;font-size:12px;font-weight:650;min-width:0}
+.reportStudio .reportSectionTitle>label input{width:16px;height:16px;accent-color:#2c639f;margin:0}
+.reportStudio .reportSectionTitle .btn{width:116px;min-height:34px;justify-content:center}
+.reportStudio .reportSectionOutput{margin:12px 0 2px 26px;padding:13px 15px;background:#f5f8fc;border:1px solid #e8eef5;border-radius:10px;color:#425a73;font-size:11px;line-height:1.65}
+.reportStudio .reportSectionOutput p{margin:0 0 8px;white-space:pre-wrap}
+.reportStudio .reportSectionOutput small{display:block;color:#75869a;margin-top:6px}
+.reportStudio .reportStepActions{display:flex;justify-content:flex-end;align-items:center;gap:9px;margin-top:19px;padding-top:15px;border-top:1px solid #edf1f5}
+.reportStudio .reportStepActions>button:first-child{margin-right:auto}
+.reportStudio .reportFilterBar{display:flex;gap:6px;margin:0 0 13px;padding:4px;border-radius:10px;background:#f3f6fa;width:max-content;max-width:100%;overflow:auto}
+.reportStudio .reportFilterBar button{border:0;border-radius:7px;background:transparent;color:#718197;padding:8px 12px;font-size:10px;font-weight:650;white-space:nowrap}
+.reportStudio .reportFilterBar button.active{background:#fff;color:#2d5f98;box-shadow:0 1px 5px rgba(28,54,83,.1)}
+.reportStudio .reportPresetGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.reportStudio .reportPresetGrid button{border:1px solid #e2e9f1;border-radius:11px;background:#fff;padding:13px;text-align:left;color:#3f5873;min-height:76px}
+.reportStudio .reportPresetGrid button.active{border-color:#7fa6d1;background:#f2f7fd;box-shadow:0 0 0 2px rgba(53,107,164,.08)}
+.reportStudio .reportPresetGrid b,.reportStudio .reportPresetGrid small{display:block}.reportStudio .reportPresetGrid b{font-size:11px}.reportStudio .reportPresetGrid small{font-size:9px;color:#8593a3;margin-top:6px;line-height:1.4}
+.reportStudio .reportDocumentHead,.reportStudio .reportDocumentRow{display:grid;grid-template-columns:minmax(170px,1.5fr) 90px minmax(150px,1.2fr) 90px 100px;gap:12px;align-items:center}
+.reportStudio .reportDocumentHead{padding:10px 12px;background:#f7f9fc;border-radius:8px;color:#8492a3;font-size:8px;font-weight:800;letter-spacing:.7px}
+.reportStudio .reportDocumentRow{padding:12px;border-bottom:1px solid #edf1f5;font-size:10px;color:#536980}
+.reportStudio .reportDocumentRow:last-child{border-bottom:0}
+.reportStudio .reportDocumentRow b,.reportStudio .reportDocumentRow small{display:block}.reportStudio .reportDocumentRow b{font-size:10px;color:#344d69}.reportStudio .reportDocumentRow small{font-size:9px;color:#8997a6;margin-top:4px}
+.reportStudio .addCustomSection{display:flex;gap:8px}.reportStudio .addCustomSection input{flex:1;min-width:0}
+/* Weather page: state -> city search and readable results. */
+.weatherLayout{display:grid;grid-template-columns:minmax(360px,.92fr) minmax(420px,1.08fr);gap:16px;align-items:start}
+.weatherSearchCard,.weatherResultCard{min-height:470px}
+.weatherLocationFields{display:grid;grid-template-columns:.8fr 1.2fr;gap:12px}
+.weatherCitySearch{display:flex;gap:7px}.weatherCitySearch input{flex:1;min-width:0}.weatherCitySearch .btn{flex-shrink:0}
+.weatherCityResults{margin:-5px 0 14px;border:1px solid #e4ebf3;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(28,51,78,.06)}
+.weatherCityResults button{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border:0;border-bottom:1px solid #eef2f6;background:#fff;color:#52708e;text-align:left}
+.weatherCityResults button:last-child{border-bottom:0}.weatherCityResults button:hover{background:#f5f9fd}.weatherCityResults button>span{flex:1}.weatherCityResults b,.weatherCityResults small{display:block}.weatherCityResults b{font-size:10px;color:#334e6b}.weatherCityResults small{font-size:9px;color:#8997a6;margin-top:3px}
+.weatherCaseHint{padding:11px 12px;margin:0 0 14px;background:#f7f9fc;border:1px solid #e8eef5;border-radius:9px}.weatherCaseHint b,.weatherCaseHint span{display:block}.weatherCaseHint b{font-size:9px;color:#60748b}.weatherCaseHint span{font-size:10px;color:#344e6b;margin-top:4px}.weatherCoordinateToggle{display:flex;justify-content:space-between;gap:8px;align-items:center;padding-top:13px;margin-top:3px;border-top:1px solid #edf1f5}.weatherCoordinateToggle span{font-size:10px;font-weight:700;color:#4d647e}.weatherCoordinateToggle small{font-size:9px;color:#8b99a8}
+.weatherResultHero{display:flex;justify-content:space-between;align-items:center;padding:17px 18px;border-radius:13px;background:linear-gradient(120deg,#edf5fd,#f7faff);border:1px solid #e3edf8}.weatherResultHero span{font-size:9px;text-transform:uppercase;letter-spacing:.8px;color:#6484a8;font-weight:800}.weatherResultHero h2{font:800 23px Manrope;margin:5px 0 3px;color:#244d7b}.weatherResultHero p{font-size:10px;color:#72859a;margin:0}.weatherTempMark{width:52px;height:52px;border-radius:15px;background:#fff;color:#3c75ad;display:grid;place-items:center;box-shadow:0 3px 10px rgba(35,77,122,.08)}
+.weatherMeta{display:flex;gap:15px;flex-wrap:wrap;margin:14px 1px;color:#71839a;font-size:9px}.weatherMeta span{display:flex;align-items:center;gap:5px}.weatherGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.weatherGrid>div{border:1px solid #e7edf4;border-radius:10px;padding:12px;background:#fff;font-size:10px;gap:7px}.weatherGrid b{font-size:10px;color:#395675}.weatherGrid span{display:flex;justify-content:space-between;color:#75869a}.weatherGrid strong{color:#344f6d}.weatherEmpty{min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px;color:#8797a9}.weatherEmpty>div{width:64px;height:64px;border-radius:19px;background:#edf4fc;color:#4b7bad;display:grid;place-items:center}.weatherEmpty b{font-size:13px;color:#435c77}.weatherEmpty span{font-size:10px;max-width:260px;line-height:1.5}.weatherHistoryCard{margin-top:16px!important}
+/* General page consistency, modals, and mobile behaviour. */
+.modalCard{border-radius:16px;box-shadow:0 20px 70px rgba(17,37,62,.2)}
+.detailTabs{gap:5px;padding:5px;background:#f3f6fa;border-radius:10px}.detailTabs button{border:0;border-radius:7px;background:transparent;color:#6e8095;padding:8px 11px}.detailTabs button.active{background:#fff;color:#2d5e96;box-shadow:0 1px 5px rgba(30,50,74,.1)}
+.navGroup button{height:39px;font-size:11px;border-radius:9px}.navGroup button.active{background:#eaf2fc;color:#235b98}
+@media(max-width:1050px){.weatherLayout{grid-template-columns:1fr}.weatherSearchCard,.weatherResultCard{min-height:unset}.reportStudio .reportPresetGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.pageWrap{padding:18px 14px 36px}.pageHead{align-items:flex-start;flex-direction:column}.pageHead h1{font-size:22px}.card{padding:15px;border-radius:13px}.reportStudio .reportStepper{gap:3px}.reportStudio .reportStepper button{padding:7px 9px}.reportStudio .reportStepper button span{font-size:9px}.reportStudio .reportSectionTitle{grid-template-columns:minmax(0,1fr) 100px;gap:8px}.reportStudio .reportSectionTitle .btn{width:100px}.reportStudio .reportPresetGrid{grid-template-columns:1fr}.reportStudio .reportDocumentHead{display:none}.reportStudio .reportDocumentRow{grid-template-columns:1fr 1fr;gap:8px}.reportStudio .reportDocumentRow>div:first-child{grid-column:1/3}.weatherLocationFields{grid-template-columns:1fr}.weatherCitySearch{flex-wrap:wrap}.weatherCitySearch input{width:100%}.weatherGrid{grid-template-columns:1fr 1fr}.weatherCoordinateToggle{align-items:flex-start;flex-direction:column}}
