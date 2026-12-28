@@ -164,3 +164,50 @@ table{min-width:880px}th{background:#f8fafc;color:#8291a3;font-size:9px;padding:
 .privacyMatchRow>div{display:grid;gap:4px;min-width:0}.privacyMatchRow small{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
 .complianceLinks{display:grid;gap:10px}.complianceLinks a{display:flex;align-items:center;gap:8px;color:var(--blue);font-weight:600;text-decoration:none;padding:10px;border:1px solid var(--line);border-radius:8px}.complianceLinks a:hover{text-decoration:underline;background:#f7faff}
 @media(max-width:700px){.privacySearchRow,.privacyMatchRow{align-items:stretch;flex-direction:column}}
+
+/* Strongly differentiated letterhead thumbnails: each option has a distinct
+   silhouette, alignment, typography and accent treatment. */
+.letterheadStyles>button{min-height:128px;padding:12px;gap:9px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.letterheadStyles>button:hover{border-color:#9bb5d4;box-shadow:0 5px 16px rgba(36,91,155,.09);transform:translateY(-1px)}
+.letterheadStyles>button.selected{border:2px solid var(--blue);box-shadow:0 0 0 3px rgba(36,91,155,.08);background:#f7faff}
+.letterheadStyles>button .letterheadPreview{height:82px;min-height:82px;position:relative;overflow:hidden;padding:10px 12px;gap:4px;border-radius:3px!important;box-sizing:border-box}
+.letterheadStyles>button .letterheadPreview b{font-size:9px;line-height:1.25;letter-spacing:.045em;z-index:1}
+.letterheadStyles>button .letterheadPreview small{font-size:7px;z-index:1}
+/* 01 Boxed Classic — formal full frame */
+.letterheadStyles>button .letterheadPreview.boxed-classic{border:3px double var(--letterhead-accent)!important;background:#fff!important;border-radius:2px!important}
+/* 02 Clean Centered — open white space and a single lower rule */
+.letterheadStyles>button .letterheadPreview.clean-centered{border:0!important;border-bottom:3px solid var(--letterhead-accent)!important;border-radius:0!important;background:#fff!important;padding-bottom:14px}
+/* 03 Left Accent Bar — asymmetric left-aligned identity */
+.letterheadStyles>button .letterheadPreview.left-accent-bar{border:1px solid #dce4ed!important;border-left:10px solid var(--letterhead-accent)!important;border-radius:2px!important;align-items:flex-start!important;text-align:left!important;padding-left:13px!important}
+/* 04 Minimal Rule — no enclosing box */
+.letterheadStyles>button .letterheadPreview.minimal-rule{border:0!important;border-top:2px solid var(--letterhead-accent)!important;border-bottom:1px solid var(--letterhead-accent)!important;border-radius:0!important;background:linear-gradient(90deg,transparent 0 8%,#f8fafc 8% 92%,transparent 92%)!important}
+/* 05 Solid Banner — reversed white-on-colour masthead */
+.letterheadStyles>button .letterheadPreview.solid-banner{background:var(--letterhead-accent)!important;border:0!important;border-radius:2px!important;color:#fff!important}
+.letterheadStyles>button .letterheadPreview.solid-banner b,.letterheadStyles>button .letterheadPreview.solid-banner small{color:#fff!important}
+/* 06 Serif Formal — traditional double-line document */
+.letterheadStyles>button .letterheadPreview.serif-formal{font-family:Georgia,'Times New Roman',serif!important;border:4px double var(--letterhead-accent)!important;border-radius:0!important;background:#fffdf7!important}
+.letterheadStyles>button .letterheadPreview.serif-formal b{font-family:Georgia,'Times New Roman',serif!important;font-size:11px!important;letter-spacing:.02em!important}
+/* 07 Two-Column Split — left title, right-side firm details */
+.letterheadStyles>button .letterheadPreview.two-column-split{display:grid!important;grid-template-columns:1.2fr .8fr!important;align-content:center!important;justify-content:stretch!important;text-align:left!important;border:0!important;border-top:6px solid var(--letterhead-accent)!important;border-bottom:1px solid #cbd5e1!important;border-radius:0!important;background:#f8fafc!important;gap:3px 8px!important}
+.letterheadStyles>button .letterheadPreview.two-column-split b{grid-column:1!important;grid-row:1!important}
+.letterheadStyles>button .letterheadPreview.two-column-split small{grid-column:1/-1!important;grid-row:2!important}
+/* 08 Badge / Seal — centred identity inside a seal */
+.letterheadStyles>button .letterheadPreview.badge-seal{border:3px double var(--letterhead-accent)!important;border-radius:24px!important;outline:1px solid var(--letterhead-accent);outline-offset:-7px;background:#fff!important}
+.letterheadStyles>button .letterheadPreview.badge-seal:before{content:'✦';position:absolute;left:12px;top:8px;color:var(--letterhead-accent);font-size:12px}
+.letterheadStyles>button .letterheadPreview.badge-seal:after{content:'✦';position:absolute;right:12px;top:8px;color:var(--letterhead-accent);font-size:12px}
+/* 09 Modern Compact — horizontal masthead with a strong vertical marker */
+.letterheadStyles>button .letterheadPreview.modern-compact{flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;text-align:left!important;border:0!important;border-left:7px solid var(--letterhead-accent)!important;border-radius:0!important;background:linear-gradient(90deg,#f0f5fb,#fff 65%)!important;padding-left:14px!important}
+/* 10 Corporate Blue — tinted header panel and top stripe */
+.letterheadStyles>button .letterheadPreview.corporate-blue{border:1px solid #c5d5e8!important;border-top:9px solid var(--letterhead-accent)!important;border-radius:2px!important;background:linear-gradient(180deg,#eaf2fc,#f8fbff)!important}
+/* Keep the full-size live sample consistent with the selected thumbnail. */
+.letterheadLive{min-height:130px;padding:22px!important}
+.letterheadLive.clean-centered{border:0!important;border-bottom:3px solid var(--letterhead-accent)!important;border-radius:0!important}
+.letterheadLive.left-accent-bar{border:1px solid #dce4ed!important;border-left:10px solid var(--letterhead-accent)!important;border-radius:2px!important;align-items:flex-start!important;text-align:left!important}
+.letterheadLive.minimal-rule{border:0!important;border-top:2px solid var(--letterhead-accent)!important;border-bottom:1px solid var(--letterhead-accent)!important;border-radius:0!important}
+.letterheadLive.solid-banner{background:var(--letterhead-accent)!important;border:0!important;color:#fff!important}
+.letterheadLive.solid-banner b,.letterheadLive.solid-banner small,.letterheadLive.solid-banner span{color:#fff!important}
+.letterheadLive.serif-formal{font-family:Georgia,'Times New Roman',serif!important;border:5px double var(--letterhead-accent)!important;border-radius:0!important;background:#fffdf7!important}
+.letterheadLive.two-column-split{display:grid!important;grid-template-columns:1.2fr .8fr!important;text-align:left!important;border:0!important;border-top:7px solid var(--letterhead-accent)!important;border-bottom:1px solid #cbd5e1!important;border-radius:0!important;background:#f8fafc!important}
+.letterheadLive.badge-seal{border:4px double var(--letterhead-accent)!important;border-radius:32px!important;outline:1px solid var(--letterhead-accent);outline-offset:-8px}
+.letterheadLive.modern-compact{flex-direction:column!important;align-items:flex-start!important;text-align:left!important;border:0!important;border-left:9px solid var(--letterhead-accent)!important;border-radius:0!important;background:linear-gradient(90deg,#f0f5fb,#fff 65%)!important}
+.letterheadLive.corporate-blue{border:1px solid #c5d5e8!important;border-top:9px solid var(--letterhead-accent)!important;border-radius:2px!important;background:linear-gradient(180deg,#eaf2fc,#f8fbff)!important}
