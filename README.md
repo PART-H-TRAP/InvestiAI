@@ -69,3 +69,12 @@ Before real claimant information is entered, the firm must approve lawful purpos
 ## Browser navigation and reference workflows
 
 InvestiAI stores page, case, report, AI Report Studio step, and case-detail tab state in browser history. Browser Back/Forward and Windows `Alt + Left` / `Alt + Right` traverse the in-app workflow. See [`docs/browser-navigation-and-reference-workflows.md`](docs/browser-navigation-and-reference-workflows.md) for the reference click map and manual QA checklist.
+
+
+## Temporary test-account shortcut
+
+The login screen can show a one-click test-account button without bypassing Supabase authentication. Create a dedicated, non-production test user in Supabase and add it to a test workspace. Configure `NEXT_PUBLIC_INVESTIAI_TEST_LOGIN_ENABLED=true`, `INVESTIAI_TEST_LOGIN_ENABLED=true`, `INVESTIAI_TEST_EMAIL`, and `INVESTIAI_TEST_PASSWORD` in Vercel only for the testing phase. The password is read only by the server route and is never sent as a public environment variable. Disable both flags and remove the test credentials before inviting real team members or entering real claimant data. This is convenience sign-in, not an authentication bypass.
+
+## Privacy & Data Requests
+
+The app includes a workspace-admin request register. The baseline `supabase/schema.sql` now creates the required table and RLS policies. Existing Supabase installations should apply `supabase/migrations/20261227_add_privacy_data_requests.sql` once in SQL Editor. The register tracks requests and status; it does not automatically disclose, correct or delete personal data.

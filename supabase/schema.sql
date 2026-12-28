@@ -405,6 +405,17 @@ create table if not exists public.communication_logs (
   created_at timestamptz not null default now()
 );
 
+create table if not exists public.privacy_data_requests (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null references public.workspaces(id) on delete cascade,
+  requestor_name text not null, requestor_email text, phone text,
+  request_type text not null check (request_type in ('Access','Correction','Deletion','Objection','Restriction','Portability','Other')),
+  notes text not null default '',
+  status text not null default 'Received' check (status in ('Received','In Review','Completed','Rejected')),
+  created_by uuid not null references auth.users(id), completed_at timestamptz,
+  created_at timestamptz not null default now(), updated_at timestamptz not null default now()
+);
+
 create table if not exists public.workspace_settings (
   workspace_id uuid primary key references public.workspaces(id) on delete cascade,
   brand_name text,
@@ -586,7 +597,7 @@ create trigger cases_seed_checklist after insert on public.cases for each row ex
 
 -- Enable RLS on every tenant table.
 DO $$ DECLARE t text; BEGIN
-  FOREACH t IN ARRAY ARRAY['workspaces','profiles','members','workspace_invites','insurer_master','cases','checklist_templates','case_checklist_items','case_documents','document_upload_links','public_upload_sessions','case_visits','case_messages','case_events','case_data_cards','case_risk_assessments','case_recommendations','investigation_reports','ai_prompt_templates','ai_runs','verification_requests','api_usage','communication_logs','workspace_settings'] LOOP
+  FOREACH t IN ARRAY ARRAY['workspaces','profiles','members','workspace_invites','insurer_master','cases','checklist_templates','case_checklist_items','case_documents','document_upload_links','public_upload_sessions','case_visits','case_messages','case_events','case_data_cards','case_risk_assessments','case_recommendations','investigation_reports','ai_prompt_templates','ai_runs','verification_requests','api_usage','communication_logs','workspace_settings','privacy_data_requests'] LOOP
     EXECUTE format('alter table public.%I enable row level security',t);
   END LOOP;
 END $$;
@@ -726,6 +737,14 @@ drop policy if exists settings_read on public.workspace_settings;
 create policy settings_read on public.workspace_settings for select using (public.is_workspace_member(workspace_id));
 drop policy if exists settings_admin on public.workspace_settings;
 create policy settings_admin on public.workspace_settings for all using (public.has_workspace_role(workspace_id,array['firm_admin'])) with check (public.has_workspace_role(workspace_id,array['firm_admin']));
+
+
+drop policy if exists privacy_requests_read on public.privacy_data_requests;
+create policy privacy_requests_read on public.privacy_data_requests for select using (public.has_workspace_role(workspace_id,array['firm_admin','manager']));
+drop policy if exists privacy_requests_insert on public.privacy_data_requests;
+create policy privacy_requests_insert on public.privacy_data_requests for insert with check (public.has_workspace_role(workspace_id,array['firm_admin','manager']) and created_by=auth.uid());
+drop policy if exists privacy_requests_update on public.privacy_data_requests;
+create policy privacy_requests_update on public.privacy_data_requests for update using (public.has_workspace_role(workspace_id,array['firm_admin','manager'])) with check (public.has_workspace_role(workspace_id,array['firm_admin','manager']));
 
 -- Audit events are append-only for application clients.
 drop policy if exists events_read on public.case_events;
