@@ -29,5 +29,12 @@ export async function getWorkspaceContext(allowedRoles?: string[]): Promise<Work
 export function apiError(error: unknown) {
   const message = error instanceof Error ? error.message : "Unexpected server error";
   const status = message === "UNAUTHENTICATED" ? 401 : message === "FORBIDDEN" ? 403 : message === "NO_WORKSPACE" ? 409 : 500;
+
+  // Authentication and expected access errors are safe to return. Internal database,
+  // provider and configuration errors may contain identifiers or implementation details.
+  if (status >= 500) {
+    console.error("[InvestiAI API]", error);
+    return Response.json({ error: "The request could not be completed. Please try again or contact your workspace administrator." }, { status });
+  }
   return Response.json({ error: message }, { status });
 }

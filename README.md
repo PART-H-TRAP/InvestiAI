@@ -2,7 +2,7 @@
 
 InvestiAI is a multi-user Next.js application for insurance investigation firms. It is designed to use Supabase for authentication, tenant-isolated PostgreSQL data and private evidence storage; Vercel for hosting; and optional external providers for AI, email, WhatsApp, OCR and verification.
 
-**Outbound AI voice calling is intentionally not included.** No voicebot workflow or telephony credential is required for this release.
+**Outbound AI calling is an optional provider-backed module.** It remains inactive until Vapi, WhatsApp, email and database setup are completed.
 
 ## Product modules
 
@@ -12,6 +12,7 @@ InvestiAI is a multi-user Next.js application for insurance investigation firms.
 - **Visits:** scheduled field visits with investigator, location, purpose, status and visit notes.
 - **Evidence/Documents:** private case storage, authenticated upload/download, claimant upload links with expiry and revocation, document review status and selectable-text extraction for PDF/DOCX/TXT; image transcription via configured vision model; scanned-PDF OCR via an optional OCR adapter.
 - **Communications:** internal case messages, outbound email through Resend, WhatsApp Cloud API messages through Meta, delivery-status webhooks and communication audit records. Outbound communication requires case contact consent and, for WhatsApp, an exact match to the insured phone recorded on the case.
+- **Outbound AI Caller:** Vapi-powered customer assignment notification with a per-case script, outstanding-document reminder, end-of-call transcript/status, reviewed WhatsApp template follow-up and insurer notification email. Requires documented contact and voice-call consent, Vapi credentials, an outbound phone number, Meta template approval and Resend configuration.
 - **AI workspace:** configurable task prompts for document extraction, investigation advising, report drafting, consistency review and linked-claim explanation. AI Report Studio supports extra evidence uploads, admin-reviewed filename auto-matching, case verification snapshots, section-by-section AI drafting, field notes and versioned reports. AI responses are draft assistance and require human review.
 - **Verification:** internal linked-case matching plus an external-provider adapter for RC, DL, FASTag and e-Challan. Provider responses are stored as `review_required`, never automatically treated as verified facts.
 - **Reports/Recommendations:** draft reports and recommendations with review states and case event history. Ten distinct letterhead header layouts, private firm-logo upload and selectable report footer styles are available; the saved firm design is applied to print / Save PDF output.
@@ -52,7 +53,7 @@ Detailed setup instructions are in `docs/setup-supabase-and-vercel.md`.
 
 ## Known boundaries — do not treat these as completed integrations
 
-- **Outbound AI voicebot:** explicitly out of scope, disabled.
+- **Outbound AI Caller:** the Vapi workflow is included but remains inactive until Vapi, WhatsApp and email provider credentials are configured and the new SQL migration is applied.
 - **Official verification APIs:** no insurer/vendor contract or API credentials have been supplied. No government-record check occurs until a contracted provider implements the documented adapter.
 - **Scanned-PDF OCR:** requires an OCR service implementing the documented `/extract` contract. Searchable PDF, DOCX and text parsing do not require this provider.
 - **WhatsApp inbound unmatched messages:** inbound messages are attached only when the sender phone matches exactly one case. Messages with no match or multiple matches are currently ignored; there is not yet an unmatched-message triage inbox.
@@ -77,4 +78,9 @@ The login screen can show a one-click test-account button without bypassing Supa
 
 ## Privacy & Data Requests
 
-The app includes a workspace-admin request register. The baseline `supabase/schema.sql` now creates the required table and RLS policies. Existing Supabase installations should apply `supabase/migrations/20261227_add_privacy_data_requests.sql` and `supabase/migrations/20261228_investigator_profiles_and_report_studio.sql` once each in SQL Editor. The register tracks requests and status; it does not automatically disclose, correct or delete personal data.
+The app includes a workspace-admin request register. The baseline `supabase/schema.sql` now creates the required table and RLS policies. Existing Supabase installations should apply `supabase/migrations/20261227_add_privacy_data_requests.sql`, `supabase/migrations/20261228_investigator_profiles_and_report_studio.sql` and `supabase/migrations/20261229_add_ai_outbound_caller.sql` once each in SQL Editor. The register tracks requests and status; it does not automatically disclose, correct or delete personal data.
+
+
+## Production readiness and free-first setup
+
+See [`docs/production-readiness-audit.md`](docs/production-readiness-audit.md) for the source audit, current verification limits and the recommended free-first configuration. Optional AI, OCR, email, WhatsApp, external verification and voice services remain disabled until separately configured.

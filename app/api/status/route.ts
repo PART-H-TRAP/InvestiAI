@@ -11,7 +11,8 @@ export async function GET() {
       verification: Boolean(process.env.VERIFICATION_API_BASE_URL && process.env.VERIFICATION_API_KEY),
       publicUpload: Boolean(process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY),
       weather: true,
-      outboundVoicebot: false
+      outboundVoicebot: Boolean(process.env.VAPI_API_KEY && process.env.VAPI_ASSISTANT_ID && process.env.VAPI_PHONE_NUMBER_ID && process.env.VAPI_WEBHOOK_SECRET),
+      vapiWebhook: Boolean(process.env.VAPI_WEBHOOK_SECRET)
     });
   } catch (error) { return apiError(error); }
 }

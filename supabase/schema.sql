@@ -89,6 +89,9 @@ create table if not exists public.cases (
   contact_consent boolean not null default false,
   consent_captured_at timestamptz,
   contact_consent_basis text,
+  voice_call_consent boolean not null default false,
+  voice_call_consent_at timestamptz,
+  voice_call_consent_basis text,
   verification_authorized boolean not null default false,
   verification_authorized_at timestamptz,
   verification_authority_basis text,
@@ -412,6 +415,33 @@ create table if not exists public.communication_logs (
   created_at timestamptz not null default now()
 );
 
+create table if not exists public.ai_call_sessions (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null references public.workspaces(id) on delete cascade,
+  case_id uuid not null references public.cases(id) on delete cascade,
+  provider text not null default 'vapi',
+  provider_call_id text unique,
+  status text not null default 'queued' check (status in ('queued','ringing','in-progress','completed','failed','no-answer','busy','cancelled','ended')),
+  to_number text not null,
+  customer_name text,
+  consent_basis text not null,
+  call_summary text,
+  transcript text,
+  ended_reason text,
+  recording_url text,
+  error_message text,
+  customer_whatsapp_opt_in boolean not null default false,
+  followup_whatsapp_status text not null default 'not_started' check (followup_whatsapp_status in ('not_started','drafted','sent','failed','skipped')),
+  insurer_email_status text not null default 'not_started' check (insurer_email_status in ('not_started','drafted','sent','failed','skipped')),
+  metadata jsonb not null default '{}',
+  created_by uuid references auth.users(id),
+  created_at timestamptz not null default now(),
+  started_at timestamptz,
+  completed_at timestamptz
+);
+create index if not exists ai_call_sessions_case_idx on public.ai_call_sessions(case_id, created_at desc);
+create index if not exists ai_call_sessions_workspace_idx on public.ai_call_sessions(workspace_id, created_at desc);
+
 create table if not exists public.privacy_data_requests (
   id uuid primary key default gen_random_uuid(),
   workspace_id uuid not null references public.workspaces(id) on delete cascade,
@@ -586,7 +616,7 @@ end $$;
 drop trigger if exists cases_assignment_workspace_guard on public.cases;
 create trigger cases_assignment_workspace_guard before insert or update of workspace_id,assigned_member_id,insurer_id on public.cases for each row execute function public.enforce_case_assignment_workspace();
 DO $$ DECLARE t text; BEGIN
-  FOREACH t IN ARRAY ARRAY['case_checklist_items','case_documents','document_upload_links','public_upload_sessions','case_visits','case_messages','case_events','case_data_cards','case_risk_assessments','case_recommendations','investigation_reports','verification_requests','api_usage','communication_logs'] LOOP
+  FOREACH t IN ARRAY ARRAY['case_checklist_items','case_documents','document_upload_links','public_upload_sessions','case_visits','case_messages','case_events','case_data_cards','case_risk_assessments','case_recommendations','investigation_reports','verification_requests','api_usage','communication_logs','ai_call_sessions'] LOOP
     EXECUTE format('drop trigger if exists %I_workspace_guard on public.%I',t,t);
     EXECUTE format('create trigger %I_workspace_guard before insert or update of workspace_id,case_id on public.%I for each row execute function public.enforce_case_workspace_match()',t,t);
   END LOOP;
@@ -606,7 +636,7 @@ create trigger cases_seed_checklist after insert on public.cases for each row ex
 
 -- Enable RLS on every tenant table.
 DO $$ DECLARE t text; BEGIN
-  FOREACH t IN ARRAY ARRAY['workspaces','profiles','members','workspace_invites','insurer_master','cases','checklist_templates','case_checklist_items','case_documents','document_upload_links','public_upload_sessions','case_visits','case_messages','case_events','case_data_cards','case_risk_assessments','case_recommendations','investigation_reports','ai_prompt_templates','ai_runs','verification_requests','api_usage','communication_logs','workspace_settings','privacy_data_requests'] LOOP
+  FOREACH t IN ARRAY ARRAY['workspaces','profiles','members','workspace_invites','insurer_master','cases','checklist_templates','case_checklist_items','case_documents','document_upload_links','public_upload_sessions','case_visits','case_messages','case_events','case_data_cards','case_risk_assessments','case_recommendations','investigation_reports','ai_prompt_templates','ai_runs','verification_requests','api_usage','communication_logs','ai_call_sessions','workspace_settings','privacy_data_requests'] LOOP
     EXECUTE format('alter table public.%I enable row level security',t);
   END LOOP;
 END $$;
@@ -680,6 +710,13 @@ drop policy if exists cases_update on public.cases;
 create policy cases_update on public.cases for update using (public.can_access_case(id) and public.has_workspace_role(workspace_id,array['firm_admin','manager','investigator','reviewer'])) with check (public.can_access_case(id));
 drop policy if exists cases_delete on public.cases;
 create policy cases_delete on public.cases for delete using (public.has_workspace_role(workspace_id,array['firm_admin']));
+drop policy if exists ai_call_sessions_read on public.ai_call_sessions;
+create policy ai_call_sessions_read on public.ai_call_sessions for select using (public.is_workspace_member(workspace_id));
+drop policy if exists ai_call_sessions_insert on public.ai_call_sessions;
+create policy ai_call_sessions_insert on public.ai_call_sessions for insert with check (public.has_workspace_role(workspace_id,array['firm_admin','manager']) and created_by=auth.uid());
+drop policy if exists ai_call_sessions_update on public.ai_call_sessions;
+create policy ai_call_sessions_update on public.ai_call_sessions for update using (public.has_workspace_role(workspace_id,array['firm_admin','manager'])) with check (public.has_workspace_role(workspace_id,array['firm_admin','manager']));
+
 drop policy if exists insurer_read on public.insurer_master;
 create policy insurer_read on public.insurer_master for select using (public.is_workspace_member(workspace_id));
 drop policy if exists insurer_manage on public.insurer_master;
