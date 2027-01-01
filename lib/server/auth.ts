@@ -27,14 +27,32 @@ export async function getWorkspaceContext(allowedRoles?: string[]): Promise<Work
 }
 
 export function apiError(error: unknown) {
-  const message = error instanceof Error ? error.message : "Unexpected server error";
-  const status = message === "UNAUTHENTICATED" ? 401 : message === "FORBIDDEN" ? 403 : message === "NO_WORKSPACE" ? 409 : 500;
+  // Keep detailed database/provider errors in server logs only. API responses can
+  // contain claimant data or infrastructure details, so expose stable messages.
+  const internalMessage = error instanceof Error ? error.message : "Unknown server error";
+  const status =
+    internalMessage === "UNAUTHENTICATED" ? 401 :
+    internalMessage === "FORBIDDEN" ? 403 :
+    internalMessage === "NO_WORKSPACE" ? 409 :
+    internalMessage.startsWith("WORKSPACE_LOOKUP_FAILED:") ? 503 :
+    500;
 
-  // Authentication and expected access errors are safe to return. Internal database,
-  // provider and configuration errors may contain identifiers or implementation details.
   if (status >= 500) {
-    console.error("[InvestiAI API]", error);
-    return Response.json({ error: "The request could not be completed. Please try again or contact your workspace administrator." }, { status });
+    console.error("[InvestiAI API]", {
+      message: internalMessage,
+      name: error instanceof Error ? error.name : "UnknownError",
+    });
   }
-  return Response.json({ error: message }, { status });
+
+  const publicMessage =
+    status === 401 ? "Please sign in to continue." :
+    status === 403 ? "You do not have permission to perform this action." :
+    status === 409 ? "Your account is not linked to an active firm workspace." :
+    status === 503 ? "Workspace services are temporarily unavailable. Please try again." :
+    "Something went wrong. Please try again or contact your firm administrator.";
+
+  return Response.json(
+    { error: publicMessage },
+    { status, headers: { "Cache-Control": "no-store" } }
+  );
 }

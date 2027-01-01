@@ -80,7 +80,6 @@ The login screen can show a one-click test-account button without bypassing Supa
 
 The app includes a workspace-admin request register. The baseline `supabase/schema.sql` now creates the required table and RLS policies. Existing Supabase installations should apply `supabase/migrations/20261227_add_privacy_data_requests.sql`, `supabase/migrations/20261228_investigator_profiles_and_report_studio.sql` and `supabase/migrations/20261229_add_ai_outbound_caller.sql` once each in SQL Editor. The register tracks requests and status; it does not automatically disclose, correct or delete personal data.
 
+## Production-readiness status
 
-## Production readiness and free-first setup
-
-See [`docs/production-readiness-audit.md`](docs/production-readiness-audit.md) for the source audit, current verification limits and the recommended free-first configuration. Optional AI, OCR, email, WhatsApp, external verification and voice services remain disabled until separately configured.
+See [`docs/production-readiness-status.md`](docs/production-readiness-status.md) for the current audit, free-first operating constraints, known limitations and mandatory pre-production checks. This source package is a deployment candidate for controlled testing, not approval to process real claimant data. A successful dependency-backed build, live Supabase/RLS tests and role/security acceptance are still required.
